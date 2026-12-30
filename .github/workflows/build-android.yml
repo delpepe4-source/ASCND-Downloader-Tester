@@ -15,7 +15,6 @@ jobs:
     name: Build Android APK
     runs-on: ubuntu-latest
 
-    
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -31,9 +30,8 @@ jobs:
           distribution: temurin
           java-version: 17
 
-            - name: Install Android SDK packages
-        run: |
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
 
       - name: Install Android SDK packages
         run: |
