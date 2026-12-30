@@ -2,6 +2,7 @@
 package com.ascnd.downloadertester;
 
 import android.content.Intent;
+import androidx.activity.result.ActivityResult;
 import android.net.Uri;
 import android.provider.DocumentsContract;
 import android.database.Cursor;
@@ -46,7 +47,7 @@ public class FolderAccessPlugin extends Plugin {
     @com.getcapacitor.annotation.ActivityCallback
     private void folderSelected(
         PluginCall call,
-        android.app.ActivityResult result
+        ActivityResult result
     ) {
         if (result.getResultCode() != android.app.Activity.RESULT_OK) {
             call.reject("Folder selection cancelled.");
