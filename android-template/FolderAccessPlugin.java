@@ -240,30 +240,39 @@ public class FolderAccessPlugin extends Plugin {
         });
     }
 
-    private Uri createDirectory(Uri parent, String name)
-        throws Exception {
+    
+private Uri createDirectory(Uri parent, String name)
+    throws Exception {
 
-        Uri existing = findChild(parent, name);
+    Uri existing = findChild(parent, name);
 
-        if (existing != null) {
-            return existing;
-        }
-
-        Uri created = DocumentsContract.createDocument(
-            getContext().getContentResolver(),
-            parent,
-            DocumentsContract.Document.MIME_TYPE_DIR,
-            name
-        );
-
-        if (created == null) {
-            throw new Exception(
-                "Could not create directory: " + name
-            );
-        }
-
-        return created;
+    if (existing != null) {
+        return existing;
     }
+
+    String parentId = DocumentsContract.getDocumentId(parent);
+
+    Uri parentDocument = DocumentsContract.buildDocumentUriUsingTree(
+        parent,
+        parentId
+    );
+
+    Uri created = DocumentsContract.createDocument(
+        getContext().getContentResolver(),
+        parentDocument,
+        DocumentsContract.Document.MIME_TYPE_DIR,
+        name
+    );
+
+    if (created == null) {
+        throw new Exception(
+            "Could not create directory: " + name
+        );
+    }
+
+    return created;
+}
+
 
     private Uri findChild(Uri parent, String name) {
         try {
